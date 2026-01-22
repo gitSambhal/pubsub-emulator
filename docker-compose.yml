@@ -1,0 +1,25 @@
+
+services:
+  pubsub-emulator:
+    image: quay.io/thekevjames/gcloud-pubsub-emulator:latest
+    platform: linux/amd64
+    container_name: pubsub-emulator
+    ports:
+      - "8681:8681"
+    environment:
+      - PUBSUBC_CONFIG=/app/pubsub.json
+      
+    volumes:
+      - ./pubsub.json:/app/pubsub.json
+    restart: unless-stopped
+
+  pubsub-emulator-ui:
+    image: ghcr.io/neoscript/pubsub-emulator-ui:latest
+    container_name: pubsub-emulator-ui
+    depends_on:
+      - pubsub-emulator
+    ports:
+      - "4200:80"
+    environment:
+      - PUBSUB_EMULATOR_HOST=pubsub-emulator:8681
+    restart: unless-stopped

@@ -1,0 +1,11 @@
+[
+  {
+    "project": "my-project",
+    "topic": "my-topic",
+    "subscriptions": [
+      {
+        "name": "my-sub"
+      }
+    ]
+  }
+]
